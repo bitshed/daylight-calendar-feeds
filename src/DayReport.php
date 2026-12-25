@@ -9,8 +9,10 @@ use DateTimeImmutable;
 /**
  * Sun times for one location on one local calendar day.
  *
- * Sunrise and sunset are null on days when the sun never crosses the horizon:
- * polar day (daylight is the full 24 hours) or polar night (daylight is zero).
+ * Sunrise or sunset is null when it does not happen during the day. Both are
+ * null in polar day (daylight is the whole day) and polar night (daylight is
+ * zero). Around those seasons a day can have only one of them, or a sunset in
+ * the small hours before its sunrise.
  */
 final readonly class DayReport
 {

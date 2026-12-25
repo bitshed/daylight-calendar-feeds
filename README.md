@@ -5,7 +5,7 @@ sunset, total daylight and how much daylight has been gained since the most
 recent winter solstice.
 
 ```
-Sunrise: 06:54:13 | Sunset: 19:06:37 | Extra 4h 38m 57s | Total Daylight: 12:12:23 | BST
+Sunrise: 06:54:13 | Sunset: 19:06:37 | Extra 4h 38m 57s | Total Daylight: 12:12:24 | BST
 ```
 
 The event notes repeat the figures one per line:
@@ -13,7 +13,7 @@ The event notes repeat the figures one per line:
 ```
 Sunrise: 06:54:13
 Sunset: 19:06:37
-Daylight: 12:12:23
+Daylight: 12:12:24
 Gained since solstice: 4h 38m 57s
 Timezone: BST
 ```
@@ -32,14 +32,29 @@ location in [`config.php`](config.php) it writes `dist/feeds/<slug>.ics`
 covering the past week and the year ahead, then renders `dist/index.html`
 listing every feed.
 
-- Sunrise and sunset come from PHP's `date_sun_info()`: the moment the top
-  edge of the sun crosses the horizon, allowing for refraction.
-- "Gained" is today's daylight minus the daylight on the most recent winter
-  solstice. The solstice is taken as the shortest day between the 17th and
-  25th of December (or June, south of the equator), so the two figures come
-  from the same model and agree to the second.
-- Polar night and midnight sun are handled: the times show as `--:--:--` and
-  daylight as `00:00:00` or `24:00:00`.
+- The sun's position comes from the solar equations in Meeus, *Astronomical
+  Algorithms* (the ones behind the NOAA solar calculator). Sunrise and sunset
+  are the moments the top edge of the sun crosses the horizon, using the
+  almanac convention of 34 arcminutes of refraction and a 16 arcminute solar
+  radius. Each is found by following the sun through the local calendar day.
+- "Gained" is today's daylight minus the daylight on the shortest day of the
+  most recent winter: the day the solstice (December, or June south of the
+  equator) falls on locally, or the day either side if that is shorter. The
+  two figures come from the same model and agree to the second.
+- Polar night and midnight sun are handled: a time that does not happen that
+  day shows as `--:--:--`, and daylight as `00:00:00` or `24:00:00`.
+
+### Accuracy
+
+The figures agree with the NOAA equations to within a few seconds, and are
+shown to the second so that day-to-day changes are visible. What you actually
+see will differ by more than that: the model assumes a flat, unobstructed
+horizon at sea level and a standard atmosphere, and one point stands in for a
+whole town. Hills, buildings, altitude and the weather can each move a real
+sunrise or sunset by a minute or more.
+
+Within about half a degree of the equator the shortest days fall at the
+equinoxes, not the solstice, so "gained" can be slightly negative there.
 
 A GitHub Actions workflow rebuilds and deploys the site to GitHub Pages every
 day at 00:30 UTC, and on every push to `main`.

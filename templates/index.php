@@ -132,11 +132,11 @@ $description = 'Free calendar feeds that add one all-day event per day with sunr
             </figure>
             <dl class="fields">
                 <dt>Sunrise / Sunset</dt>
-                <dd>When the top edge of the sun crosses the horizon, allowing for atmospheric refraction, to the second.</dd>
+                <dd>When the top edge of the sun crosses a flat, open horizon in typical weather. Hills, buildings and the air on the day can move what you actually see by a minute or two.</dd>
                 <dt>Total Daylight</dt>
-                <dd>The time between sunrise and sunset, as hours, minutes and seconds.</dd>
+                <dd>How long the sun is above the horizon that day, as hours, minutes and seconds.</dd>
                 <dt>Extra</dt>
-                <dd>How much longer today is than the most recent winter solstice at that location. It climbs from zero each December to its peak at the summer solstice, then falls back towards zero as the nights draw in.</dd>
+                <dd>How much longer today is than the shortest day of the most recent winter at that location. It climbs from zero each December to its peak at the summer solstice, then falls back towards zero as the nights draw in.</dd>
                 <dt>BST / GMT</dt>
                 <dd>The timezone the times are shown in, so the clock change in spring and autumn is never a surprise.</dd>
             </dl>

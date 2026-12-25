@@ -35,6 +35,7 @@ it('writes an all-day event ending the following day', function (): void {
 
 it('escapes text values', function (): void {
     expect(IcsCalendar::escape("a,b;c\\d\ne"))->toBe('a\\,b\;c\\\\d\\ne')
+        ->and(IcsCalendar::escape("a\rb\r\nc"))->toBe('a\\nb\\nc')
         ->and(renderCalendar())->toContain('X-WR-CALDESC:Test\\, feed');
 });
 

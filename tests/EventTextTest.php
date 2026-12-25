@@ -24,20 +24,20 @@ function reportAt(?string $sunrise, ?string $sunset, int $daylight, int $gained)
 }
 
 it('formats the event title exactly as specified', function (): void {
-    $report = reportAt('06:54:13', '19:06:37', 12 * 3600 + 12 * 60 + 23, 4 * 3600 + 38 * 60 + 57);
+    $report = reportAt('06:54:13', '19:06:37', 12 * 3600 + 12 * 60 + 24, 4 * 3600 + 38 * 60 + 57);
 
     expect(EventText::title($report))->toBe(
-        'Sunrise: 06:54:13 | Sunset: 19:06:37 | Extra 4h 38m 57s | Total Daylight: 12:12:23 | BST',
+        'Sunrise: 06:54:13 | Sunset: 19:06:37 | Extra 4h 38m 57s | Total Daylight: 12:12:24 | BST',
     );
 });
 
 it('formats the event notes exactly as specified', function (): void {
-    $report = reportAt('06:54:13', '19:06:37', 12 * 3600 + 12 * 60 + 23, 4 * 3600 + 38 * 60 + 57);
+    $report = reportAt('06:54:13', '19:06:37', 12 * 3600 + 12 * 60 + 24, 4 * 3600 + 38 * 60 + 57);
 
     expect(EventText::description($report))->toBe(implode("\n", [
         'Sunrise: 06:54:13',
         'Sunset: 19:06:37',
-        'Daylight: 12:12:23',
+        'Daylight: 12:12:24',
         'Gained since solstice: 4h 38m 57s',
         'Timezone: BST',
     ]));

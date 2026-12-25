@@ -36,7 +36,6 @@ final readonly class IcsCalendar
             'VERSION:2.0',
             'PRODID:-//Bitshed//Daylight Calendar Feeds//EN',
             'CALSCALE:GREGORIAN',
-            'METHOD:PUBLISH',
             'X-WR-CALNAME:' . self::escape($this->name),
             'X-WR-CALDESC:' . self::escape($this->description),
             'REFRESH-INTERVAL;VALUE=DURATION:P1D',
@@ -74,6 +73,7 @@ final readonly class IcsCalendar
             ',' => '\\,',
             "\r\n" => '\\n',
             "\n" => '\\n',
+            "\r" => '\\n',
         ]);
     }
 
@@ -87,7 +87,7 @@ final readonly class IcsCalendar
         // Continuation lines start with a space, which counts towards the limit.
         $limit = self::MAX_LINE_OCTETS;
 
-        foreach (mb_str_split($line, 1, 'UTF-8') as $character) {
+        foreach (preg_split('//u', $line, -1, PREG_SPLIT_NO_EMPTY) ?: [$line] as $character) {
             if (strlen($current) + strlen($character) > $limit) {
                 $folded[] = $current;
                 $current = '';

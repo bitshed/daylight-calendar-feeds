@@ -9,7 +9,7 @@ use DateTimeImmutable;
 /**
  * Formats a day's figures into the event title and notes.
  *
- * Title: Sunrise: 06:54:13 | Sunset: 19:06:37 | Extra 4h 38m 57s | Total Daylight: 12:12:23 | BST
+ * Title: Sunrise: 06:54:13 | Sunset: 19:06:37 | Extra 4h 38m 57s | Total Daylight: 12:12:24 | BST
  */
 final class EventText
 {
@@ -39,7 +39,8 @@ final class EventText
 
     /**
      * A length of time as "4h 38m 57s". Negative values keep a leading minus,
-     * which only happens near the equator where day length barely moves.
+     * which in practice only happens near the equator, where the shortest days
+     * fall at the equinoxes instead of the solstice.
      */
     public static function duration(int $seconds): string
     {
