@@ -96,7 +96,8 @@ composer check   # PSR-12 (PHP_CodeSniffer), PHPStan at max level, Pest
 4. Once the DNS check passes, tick **Enforce HTTPS**.
 
 GitHub disables scheduled workflows on public repositories after 60 days
-without activity. If the feeds stop updating, re-enable the workflow from the
+without activity. The deploy workflow re-enables itself on every run to stop
+that happening. If the feeds do stop updating, re-enable the workflow from the
 **Actions** tab.
 
 ## Licence
